@@ -1,0 +1,560 @@
+:root {
+    --primary-color: #e2574c;
+    --text-dark: #333333;
+    --text-muted: #737373;
+    --bg-light: #f8f9fa;
+    --white: #ffffff;
+    --border-color: #e0e0e0;
+    
+    --color-pdf: #e2574c;
+    --color-word: #2b579a;
+    --color-excel: #217346;
+    --color-ppt: #d24726;
+    --color-img: #f4b400;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    height: 70px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    z-index: 100;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.3s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Dropdown Menu Styles */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    height: 100%;
+}
+
+.dropdown-toggle {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 50px; /* Adjust based on navbar height */
+    left: -100px;
+    background-color: var(--white);
+    min-width: 500px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    border-radius: 8px;
+    padding: 24px;
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: 0;
+    width: 100%;
+    height: 30px;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: flex;
+    gap: 40px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dropdown-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dropdown-header {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.dropdown-item {
+    padding: 10px 12px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+.dropdown-item i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+.dropdown-item:hover {
+    background-color: #f5f5f5;
+    color: var(--primary-color);
+}
+
+.text-small {
+    font-size: 10px;
+    margin-left: 4px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn-login {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.btn-signup {
+    text-decoration: none;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.btn-signup:hover {
+    background-color: #c94a40;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: var(--bg-light);
+}
+
+.hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+
+.hero p {
+    font-size: 20px;
+    color: var(--text-muted);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Tools Container */
+.tools-container {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.tool-group {
+    margin-bottom: 60px;
+}
+
+.group-title {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.tool-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.tool-card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transform: translateY(-5px);
+    border-color: transparent;
+}
+
+.icon-stack {
+    position: relative;
+    font-size: 28px;
+    width: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.arrow-icon {
+    position: absolute;
+    bottom: -5px;
+    right: -10px;
+    font-size: 14px;
+    background: var(--white);
+    border-radius: 50%;
+    color: var(--text-muted);
+}
+
+.text-yellow { color: var(--color-img); }
+.text-blue { color: var(--color-word); }
+.text-orange { color: var(--color-ppt); }
+.text-green { color: var(--color-excel); }
+
+.card-content h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.highlight-text {
+    color: var(--primary-color) !important;
+}
+
+.card-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* Modal and Animation */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--white);
+    width: 90%;
+    max-width: 600px;
+    border-radius: 16px;
+    padding: 40px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: var(--text-dark);
+}
+
+.conversion-header {
+    margin-bottom: 40px;
+}
+
+.conversion-header h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.conversion-header p {
+    color: var(--text-muted);
+}
+
+/* File Selection State */
+.selection-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    background: #fafafa;
+    margin-bottom: 20px;
+}
+
+.icon-large {
+    font-size: 64px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.btn-select-file {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-bottom: 12px;
+}
+
+.btn-select-file:hover {
+    background: #c94a40;
+}
+
+.text-small-muted {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* Origami Animation Styles */
+.animation-container {
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.origami-wrapper {
+    perspective: 1000px;
+    width: 100px;
+    height: 120px;
+    position: relative;
+}
+
+.paper-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    transform-style: preserve-3d;
+}
+
+.paper {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.paper.left {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    box-shadow: -4px 4px 15px rgba(0,0,0,0.1);
+}
+
+.paper.right {
+    transform-origin: left center;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-left: 1px dashed #ccc; /* Crease line */
+    border-radius: 0 8px 8px 0;
+    box-shadow: 4px 4px 15px rgba(0,0,0,0.1);
+}
+
+.paper-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    background: #ffffff;
+}
+
+.paper.left .front { border-radius: 8px 0 0 8px; }
+.paper.right .front { border-radius: 0 8px 8px 0; }
+.paper.right .back {
+    transform: rotateY(180deg);
+    border-radius: 8px 0 0 8px;
+    background: #fafafa;
+    border-right: 1px dashed #ccc;
+}
+
+/* Animation Classes added by JS */
+.is-animating .paper.right {
+    animation: origamiFold 3s ease-in-out forwards;
+}
+
+.is-animating .paper-container {
+    animation: floatAndSpin 3s ease-in-out forwards;
+}
+
+@keyframes origamiFold {
+    0% { transform: rotateY(0deg); }
+    20% { transform: rotateY(-180deg); } /* Fold right half over left */
+    40% { transform: rotateY(-180deg); } /* Hold */
+    60% { transform: rotateY(-180deg); } /* Hold */
+    80% { transform: rotateY(0deg); }    /* Unfold */
+    100% { transform: rotateY(0deg); }
+}
+
+@keyframes floatAndSpin {
+    0% { transform: translateY(0px) rotateZ(0deg) scale(1); }
+    20% { transform: translateY(-10px) rotateZ(-5deg) scale(0.9); }
+    40% { transform: translateY(0px) rotateZ(180deg) scale(0.8); } /* Spin 180deg while folded */
+    60% { transform: translateY(0px) rotateZ(360deg) scale(0.8); } /* Spin another 180deg */
+    80% { transform: translateY(-10px) rotateZ(365deg) scale(0.9); }
+    100% { transform: translateY(0px) rotateZ(360deg) scale(1); }
+}
+
+.progress-bar-container {
+    width: 100%;
+    max-width: 300px;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--primary-color);
+    border-radius: 4px;
+    transition: width 0.1s linear;
+}
+
+.status-text {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.result-container {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.success-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.result-container h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.result-container p {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.btn-download {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-download:hover {
+    background: #c94a40;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

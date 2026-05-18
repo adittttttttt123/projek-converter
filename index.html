@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormatFlow - PDF Tools</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-file-pdf"></i> FormatFlow
+            </a>
+            <div class="nav-links">
+                <a href="#">Merge PDF</a>
+                <a href="#">Split PDF</a>
+                <a href="#">Compress PDF</a>
+                
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle">Convert PDF <i class="fa-solid fa-chevron-down text-small"></i></a>
+                    <div class="dropdown-menu mega-menu">
+                        <div class="dropdown-column">
+                            <h4 class="dropdown-header">CONVERT TO PDF</h4>
+                            <a href="#" class="dropdown-item" onclick="startConversion('JPG', 'PDF', 'fa-image', 'fa-file-pdf')">
+                                <i class="fa-solid fa-image text-yellow"></i> JPG to PDF
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="startConversion('WORD', 'PDF', 'fa-file-word', 'fa-file-pdf')">
+                                <i class="fa-solid fa-file-word text-blue"></i> WORD to PDF
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="startConversion('POWERPOINT', 'PDF', 'fa-file-powerpoint', 'fa-file-pdf')">
+                                <i class="fa-solid fa-file-powerpoint text-orange"></i> POWERPOINT to PDF
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="startConversion('EXCEL', 'PDF', 'fa-file-excel', 'fa-file-pdf')">
+                                <i class="fa-solid fa-file-excel text-green"></i> EXCEL to PDF
+                            </a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4 class="dropdown-header">CONVERT FROM PDF</h4>
+                            <a href="#" class="dropdown-item" onclick="startConversion('PDF', 'JPG', 'fa-file-pdf', 'fa-image')">
+                                <i class="fa-solid fa-file-pdf text-yellow"></i> PDF to JPG
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="startConversion('PDF', 'WORD', 'fa-file-pdf', 'fa-file-word')">
+                                <i class="fa-solid fa-file-pdf text-blue"></i> PDF to WORD
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="startConversion('PDF', 'POWERPOINT', 'fa-file-pdf', 'fa-file-powerpoint')">
+                                <i class="fa-solid fa-file-pdf text-orange"></i> PDF to POWERPOINT
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="startConversion('PDF', 'EXCEL', 'fa-file-pdf', 'fa-file-excel')">
+                                <i class="fa-solid fa-file-pdf text-green"></i> PDF to EXCEL
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle">All PDF Tools <i class="fa-solid fa-chevron-down text-small"></i></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-column">
+                            <h4 class="dropdown-header">ORGANIZE PDF</h4>
+                            <a href="#" class="dropdown-item" onclick="startTool('Merge PDF', 'fa-object-group', 'text-blue')">
+                                <i class="fa-solid fa-object-group text-blue"></i> Merge PDF
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="startTool('Split PDF', 'fa-scissors', 'text-orange')">
+                                <i class="fa-solid fa-scissors text-orange"></i> Split PDF
+                            </a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4 class="dropdown-header">OPTIMIZE PDF</h4>
+                            <a href="#" class="dropdown-item" onclick="startTool('Compress PDF', 'fa-compress', 'text-green')">
+                                <i class="fa-solid fa-compress text-green"></i> Compress PDF
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="startTool('Protect PDF', 'fa-lock', 'text-yellow')">
+                                <i class="fa-solid fa-lock text-yellow"></i> Protect PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-right">
+        </div>
+    </nav>
+
+    <main class="hero">
+        <h1>Every tool you need to work with PDFs in one place</h1>
+        <p>Every tool you need to use PDFs, at your fingertips. All are 100% FREE and easy to use! Merge, split, compress, convert, rotate, unlock and watermark PDFs with just a few clicks.</p>
+    </main>
+
+    <section class="tools-container">
+        <!-- Convert to PDF -->
+        <div class="tool-group">
+            <h2 class="group-title">CONVERT TO PDF</h2>
+            <div class="grid">
+                <div class="tool-card" onclick="startConversion('JPG', 'PDF', 'fa-image', 'fa-file-pdf')">
+                    <div class="icon-stack text-yellow">
+                        <i class="fa-solid fa-image"></i>
+                        <i class="fa-solid fa-arrow-right-arrow-left arrow-icon"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>JPG to PDF</h3>
+                        <p>Convert JPG images to PDF in seconds. Easily adjust orientation and margins.</p>
+                    </div>
+                </div>
+                <div class="tool-card" onclick="startConversion('WORD', 'PDF', 'fa-file-word', 'fa-file-pdf')">
+                    <div class="icon-stack text-blue">
+                        <i class="fa-solid fa-file-word"></i>
+                        <i class="fa-solid fa-arrow-right-arrow-left arrow-icon"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>WORD to PDF</h3>
+                        <p>Make DOC and DOCX files easy to read by converting them to PDF.</p>
+                    </div>
+                </div>
+                <div class="tool-card" onclick="startConversion('POWERPOINT', 'PDF', 'fa-file-powerpoint', 'fa-file-pdf')">
+                    <div class="icon-stack text-orange">
+                        <i class="fa-solid fa-file-powerpoint"></i>
+                        <i class="fa-solid fa-arrow-right-arrow-left arrow-icon"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>POWERPOINT to PDF</h3>
+                        <p>Make PPT and PPTX slideshows easy to view by converting them to PDF.</p>
+                    </div>
+                </div>
+                <div class="tool-card" onclick="startConversion('EXCEL', 'PDF', 'fa-file-excel', 'fa-file-pdf')">
+                    <div class="icon-stack text-green">
+                        <i class="fa-solid fa-file-excel"></i>
+                        <i class="fa-solid fa-arrow-right-arrow-left arrow-icon"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>EXCEL to PDF</h3>
+                        <p>Make EXCEL spreadsheets easy to read by converting them to PDF.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Convert from PDF -->
+        <div class="tool-group">
+            <h2 class="group-title">CONVERT FROM PDF</h2>
+            <div class="grid">
+                <div class="tool-card" onclick="startConversion('PDF', 'JPG', 'fa-file-pdf', 'fa-image')">
+                    <div class="icon-stack text-yellow">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <i class="fa-solid fa-arrow-right-arrow-left arrow-icon"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="highlight-text">PDF to JPG</h3>
+                        <p>Extract all images contained in a PDF or convert each page to a JPG.</p>
+                    </div>
+                </div>
+                <div class="tool-card" onclick="startConversion('PDF', 'WORD', 'fa-file-pdf', 'fa-file-word')">
+                    <div class="icon-stack text-blue">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <i class="fa-solid fa-arrow-right-arrow-left arrow-icon"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>PDF to WORD</h3>
+                        <p>Easily convert your PDF files into easy to edit DOC and DOCX documents.</p>
+                    </div>
+                </div>
+                <div class="tool-card" onclick="startConversion('PDF', 'POWERPOINT', 'fa-file-pdf', 'fa-file-powerpoint')">
+                    <div class="icon-stack text-orange">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <i class="fa-solid fa-arrow-right-arrow-left arrow-icon"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>PDF to POWERPOINT</h3>
+                        <p>Turn your PDF files into easy to edit PPT and PPTX slideshows.</p>
+                    </div>
+                </div>
+                <div class="tool-card" onclick="startConversion('PDF', 'EXCEL', 'fa-file-pdf', 'fa-file-excel')">
+                    <div class="icon-stack text-green">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <i class="fa-solid fa-arrow-right-arrow-left arrow-icon"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>PDF to EXCEL</h3>
+                        <p>Pull data straight from PDFs into EXCEL spreadsheets in a few short seconds.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overlay Modal for Animation -->
+    <div id="conversionModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()"><i class="fa-solid fa-times"></i></button>
+            <div class="conversion-header">
+                <h2 id="conversionTitle">Converting File...</h2>
+                <p id="conversionSubtitle">Please select your document to begin.</p>
+            </div>
+            
+            <!-- State 1: File Selection -->
+            <div id="selectionContainer" class="selection-container">
+                <i id="selectionIcon" class="fa-solid fa-file icon-large"></i>
+                <button class="btn-select-file" onclick="triggerFileInput()">Select File</button>
+                <p class="text-small-muted">or drop files here</p>
+            </div>
+
+            <!-- State 2: Animation -->
+            <div class="animation-container" id="animationContainer" style="display: none;">
+                <!-- Origami Animation Elements -->
+                <div class="origami-wrapper">
+                    <div class="paper-container">
+                        <!-- Left half -->
+                        <div class="paper left">
+                            <div class="paper-face front" id="sourceIconFront">
+                                <i class="fa-solid fa-file-pdf" style="color: #e2574c"></i>
+                            </div>
+                            <div class="paper-face back"></div>
+                        </div>
+                        <!-- Right half -->
+                        <div class="paper right">
+                            <div class="paper-face front" id="sourceIconBack">
+                                <i class="fa-solid fa-file-pdf" style="color: #e2574c"></i>
+                            </div>
+                            <div class="paper-face back" id="targetIconTarget">
+                                <i class="fa-solid fa-file-word" style="color: #2b579a"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <p id="statusText" class="status-text">Processing...</p>
+            </div>
+            
+            <!-- State 3: Result -->
+            <div class="result-container" id="resultContainer" style="display: none;">
+                <i class="fa-solid fa-circle-check text-green success-icon"></i>
+                <h3>Conversion Complete!</h3>
+                <p>Your file <strong id="convertedFileName"></strong> has been successfully converted.</p>
+                <button class="btn-download" onclick="closeModal()">Download File</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden File Input for selecting files -->
+    <input type="file" id="fileInput" style="display: none;">
+
+    <script src="script.js"></script>
+</body>
+</html>
