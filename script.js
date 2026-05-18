@@ -165,6 +165,39 @@ function showResult() {
     resultContainer.style.display = 'block';
 }
 
+function downloadFile() {
+    if (!currentConversion) return;
+    
+    const originalName = convertedFileName.innerText || 'document';
+    const nameWithoutExt = originalName.substring(0, originalName.lastIndexOf('.')) || originalName;
+    
+    let ext = '.pdf';
+    if (currentConversion.toType === 'JPG') ext = '.jpg';
+    else if (currentConversion.toType === 'WORD') ext = '.docx';
+    else if (currentConversion.toType === 'POWERPOINT') ext = '.pptx';
+    else if (currentConversion.toType === 'EXCEL') ext = '.xlsx';
+    
+    const newFileName = `${nameWithoutExt}_converted${ext}`;
+    
+    // Create a dummy blob for the download
+    const content = "This is a dummy converted file from FormatFlow.";
+    const blob = new Blob([content], { type: 'application/octet-stream' });
+    
+    // Trigger download
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = newFileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(link.href);
+    
+    // Close modal after brief delay
+    setTimeout(() => {
+        closeModal();
+    }, 500);
+}
+
 function closeModal() {
     modal.classList.remove('active');
     currentConversion = null;
