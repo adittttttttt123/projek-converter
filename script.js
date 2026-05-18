@@ -28,6 +28,7 @@ const mimeTypes = {
 };
 
 let currentConversion = null;
+let convertedFileUrl = null;
 
 function startConversion(fromType, toType, fromIcon, toIcon) {
     // Save current conversion info
@@ -93,13 +94,14 @@ function triggerFileInput() {
 fileInput.addEventListener('change', (event) => {
     if (event.target.files && event.target.files.length > 0) {
         const file = event.target.files[0];
-        runAnimation(file.name);
+        runAnimation(file);
     }
 });
 
-function runAnimation(fileName) {
+function runAnimation(file) {
     if (!currentConversion) return;
     
+    const fileName = file.name;
     const { fromType, toType, fromIcon, toIcon } = currentConversion;
 
     // Update Subtitle
@@ -126,36 +128,107 @@ function runAnimation(fileName) {
     // Force reflow
     void origamiWrapper.offsetWidth;
 
+    let isApiDone = false;
+    let apiSuccess = false;
+    convertedFileUrl = null;
+
+    // Start API Call
+    convertFileAPI(file, toType).then(url => {
+        isApiDone = true;
+        if (url) {
+            apiSuccess = true;
+            convertedFileUrl = url;
+        } else {
+            apiSuccess = false;
+        }
+    });
+
     // Start Animation Sequence
     setTimeout(() => {
         origamiWrapper.classList.add('is-animating');
         statusText.innerText = 'Folding document...';
         
         let progress = 0;
-        const totalDuration = 3000;
-        const intervalTime = 60;
-        const totalSteps = totalDuration / intervalTime; // 50
+        const intervalTime = 50;
         
         const interval = setInterval(() => {
-            progress += (100 / totalSteps); 
+            // Dynamic progress based on API state
+            if (progress < 85) {
+                progress += 1.5; // Normal animation speed up to 85%
+            } else if (progress >= 85 && progress < 95 && !isApiDone) {
+                progress += 0.05; // Slow down drastically, waiting for API
+                statusText.innerText = 'Converting at server...';
+            } else if (isApiDone) {
+                progress += 3; // Speed up once API finishes
+            }
+            
+            if (progress > 100) progress = 100;
             progressBar.style.width = `${progress}%`;
             
             if (progress >= 30 && progress < 40) {
-                statusText.innerText = 'Transforming format...';
+                if(!isApiDone) statusText.innerText = 'Transforming format...';
             } else if (progress >= 50 && progress < 55) {
                 // Halfway through (while folded and spinning), swap the front faces to the target icon
                 sourceIconFront.innerHTML = `<i class="fa-solid ${toIcon}" style="color: ${iconColors[toType]}"></i>`;
                 sourceIconBack.innerHTML = `<i class="fa-solid ${toIcon}" style="color: ${iconColors[toType]}"></i>`;
             } else if (progress >= 80 && progress < 85) {
-                statusText.innerText = 'Finalizing...';
+                if(!isApiDone) statusText.innerText = 'Finalizing...';
             }
 
             if (progress >= 100) {
                 clearInterval(interval);
-                setTimeout(showResult, 500); // Wait a bit after 100%
+                if (apiSuccess) {
+                    statusText.innerText = 'Done!';
+                    progressBar.style.backgroundColor = '#4caf50'; // Reset in case it was error before
+                    setTimeout(showResult, 500); // Wait a bit after 100%
+                } else {
+                    statusText.innerText = 'Conversion Failed. Check API Secret/Console.';
+                    progressBar.style.backgroundColor = '#dc3545'; // Error color
+                }
             }
-        }, intervalTime); // 3 seconds total
+        }, intervalTime);
     }, 500);
+}
+
+async function convertFileAPI(file, toType) {
+    const fromExt = file.name.split('.').pop().toLowerCase();
+    
+    let toExt = 'pdf';
+    if (toType === 'JPG') toExt = 'jpg';
+    else if (toType === 'WORD') toExt = 'docx';
+    else if (toType === 'POWERPOINT') toExt = 'pptx';
+    else if (toType === 'EXCEL') toExt = 'xlsx';
+    
+    // --- GANTI STRING INI DENGAN SECRET KEY DARI CONVERTAPI.COM ---
+    const secret = 'SdyGKjqGz9JNzKe5kforqBRU1E4kzuiI'; 
+    // --------------------------------------------------------------
+    
+    if (secret === 'YOUR_CONVERTAPI_SECRET_HERE') {
+        console.warn("Please add your ConvertAPI secret key in script.js.");
+        return null; // Return null so UI shows error
+    }
+
+    const formData = new FormData();
+    formData.append('File', file);
+    
+    try {
+        const response = await fetch(`https://v2.convertapi.com/convert/${fromExt}/to/${toExt}?Secret=${secret}`, {
+            method: 'POST',
+            body: formData
+        });
+        
+        const data = await response.json();
+        
+        if (data.Files && data.Files.length > 0) {
+            return data.Files[0].Url; // URL from ConvertAPI for direct download
+        } else {
+            console.error('ConvertAPI Error:', data);
+            return null;
+        }
+    } catch (error) {
+        console.error('Network Error:', error);
+        return null;
+    }
 }
 
 function showResult() {
@@ -166,31 +239,15 @@ function showResult() {
 }
 
 function downloadFile() {
-    if (!currentConversion) return;
+    if (!convertedFileUrl) return;
     
-    const originalName = convertedFileName.innerText || 'document';
-    const nameWithoutExt = originalName.substring(0, originalName.lastIndexOf('.')) || originalName;
-    
-    let ext = '.pdf';
-    if (currentConversion.toType === 'JPG') ext = '.jpg';
-    else if (currentConversion.toType === 'WORD') ext = '.docx';
-    else if (currentConversion.toType === 'POWERPOINT') ext = '.pptx';
-    else if (currentConversion.toType === 'EXCEL') ext = '.xlsx';
-    
-    const newFileName = `${nameWithoutExt}_converted${ext}`;
-    
-    // Create a dummy blob for the download
-    const content = "This is a dummy converted file from FormatFlow.";
-    const blob = new Blob([content], { type: 'application/octet-stream' });
-    
-    // Trigger download
+    // Trigger download using the real API URL
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = newFileName;
+    link.href = convertedFileUrl;
+    link.target = '_blank';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    URL.revokeObjectURL(link.href);
     
     // Close modal after brief delay
     setTimeout(() => {
